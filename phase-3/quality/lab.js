@@ -13461,7 +13461,7 @@ async function S_(e, t = !1) {
 // src/editor/type/layout.ts
 var C_ = /^[、。，．,.:;!?！？：；・ー〜…‥）］｝〉》」』】〕〗〙〛’”ぁぃぅぇぉっゃゅょァィゥェォッャュョヵヶゝゞ々)\]}]/, w_ = /[（［｛〈《「『【〔〖〘〚‘“(\[{]$/, T_ = Object.fromEntries(Array.from("、。，．：；！？…‥（）｛｝〔〕【】《》〈〉「」『』［］", (e, t) => [e, "︑︒︐︒︓︔︕︖︙︰︵︶︷︸︹︺︻︼︽︾︿﹀﹁﹂﹃﹄﹇﹈"[t]])), E_;
 function D_(e, t) {
-	e.font = t.font, e.fontKerning = "normal", "letterSpacing" in e && (e.letterSpacing = t.spacing + "px");
+	e.canvas.lang !== "ja" && (e.canvas.lang = "ja"), e.font = t.font, e.fontKerning = "normal", "letterSpacing" in e && (e.letterSpacing = t.spacing + "px");
 }
 function O_(e) {
 	return E_ ??= document.createElement("canvas").getContext("2d"), D_(E_, e), E_.measureText(e.text).width;
@@ -14903,6 +14903,7 @@ function s0(e, t, n, r, i, a) {
 					e.beginPath(), t.shape === "ellipse" ? e.ellipse(0, 0, o / 2, s / 2, 0, 0, 2 * Math.PI) : t.shape === "triangle" ? (e.moveTo(0, -s / 2), e.lineTo(-o / 2, s / 2), e.lineTo(o / 2, s / 2), e.closePath()) : e.rect(-o / 2, -s / 2, o, s), e.fill();
 					break;
 				case "text": {
+					e.canvas.lang !== "ja" && (e.canvas.lang = "ja");
 					let n = t.textScale ?? 1;
 					if (e.scale(n, n), t.rich) {
 						Q1(e, t);
@@ -14920,6 +14921,7 @@ function s0(e, t, n, r, i, a) {
 	}
 }
 function c0(e, t, n, r, i, a, o = !1, s = "伸縮", c = "proof", l) {
+	e.lang !== "ja" && (e.lang = "ja");
 	let u = o0(e, i, a);
 	u.save();
 	try {
